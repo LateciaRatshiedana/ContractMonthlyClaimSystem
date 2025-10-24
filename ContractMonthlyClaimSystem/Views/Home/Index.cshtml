@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Welcome, @ViewBag.Username!</h2>
+<p>Role: @ViewBag.Role</p>
+
+<div>
+    @if (ViewBag.Role == "Coordinator")
+    {
+        <a class="btn btn-primary" asp-controller="Approval" asp-action="Index">Approve Claims</a>
+    }
+    else
+    {
+        <a class="btn btn-primary" asp-controller="Claim" asp-action="Create">Submit Claim</a>
+        <a class="btn btn-secondary" asp-controller="Claim" asp-action="Index">View Submitted Claims</a>
+    }
+</div>
+
+<a class="btn btn-danger mt-3" asp-controller="Login" asp-action="Logout">Logout</a>
+

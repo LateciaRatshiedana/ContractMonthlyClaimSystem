@@ -1,0 +1,67 @@
+﻿@model ContractMonthlyClaimSystem.Models.Claim
+
+@{
+    ViewData["Title"] = "Submit Claim";
+}
+
+<h2>Submit Claim</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label asp-for="LecturerID" class="control-label">Lecturer ID</label>
+        <input asp-for="LecturerID" class="form-control" />
+        <span asp-validation-for="LecturerID" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MonthYear" class="control-label">Month and Year</label>
+        <input asp-for="MonthYear" class="form-control" type="month" />
+        <span asp-validation-for="MonthYear" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TotalHours" class="control-label">Total Hours Worked</label>
+        <input asp-for="TotalHours" class="form-control" id="hoursInput" type="number" step="0.01" />
+        <span asp-validation-for="TotalHours" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TotalAmount" class="control-label">Total Amount (R)</label>
+        <input asp-for="TotalAmount" class="form-control" id="amountInput" type="number" step="0.01" readonly />
+        <span asp-validation-for="TotalAmount" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="Document">Upload Supporting Document</label>
+        <input type="file" name="Document" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Status" class="control-label">Status</label>
+        <input asp-for="Status" class="form-control" value="Pending" readonly />
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Claim</button>
+</form>
+
+@section Scripts {
+    <script>
+        const hourlyRate = 250; // Change if needed
+        const hoursInput = document.getElementById("hoursInput");
+        const amountInput = document.getElementById("amountInput");
+
+        hoursInput.addEventListener("input", () => {
+            const hours = parseFloat(hoursInput.value) || 0;
+            amountInput.value = (hours * hourlyRate).toFixed(2);
+        });
+    </script>
+
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
+
+
+
+
+
+

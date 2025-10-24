@@ -1,0 +1,49 @@
+﻿@model IEnumerable<ContractMonthlyClaimSystem.Models.Claim>
+
+@{
+    ViewData["Title"] = "Approve Claims";
+}
+
+<h2>Approve Pending Claims</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Lecturer ID</th>
+            <th>Month & Year</th>
+            <th>Total Hours</th>
+            <th>Total Amount (R)</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            // Determine the CSS class for the status
+            var statusClass = claim.Status switch
+            {
+                "Pending" => "bg-secondary text-white",   // Dark Grey
+                "Approved" => "bg-primary text-white",    // Blue
+                "Rejected" => "bg-dark text-white",       // Darker Grey / Black
+                _ => "bg-light"
+            };
+        <tr>
+            <td>@claim.LecturerID</td>
+            <td>@claim.MonthYear</td>
+            <td>@claim.TotalHours</td>
+            <td>@claim.TotalAmount.ToString("F2")</td>
+            <td class="@statusClass">@claim.Status</td>
+            <td>
+                <form asp-action="Set
+           <td>
+                    <form asp-action="SetStatus" method="post">
+                        <input type="hidden" name="claimId" value="@claim.ClaimID" />
+                        <button type="submit" name="status" value="Approved" class="btn btn-primary btn-sm">Approve</button>
+                        <button type="submit" name="status" value="Rejected" class="btn btn-dark btn-sm">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
